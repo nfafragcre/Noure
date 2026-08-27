@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>موقع خاص ❤️</title>
   
-  <!-- وسوم منع المعاينة وتفحيص الروابط تماماً -->
-  <meta name="description" content="موقع خاص">
-  <meta property="og:title" content="موقع خاص ❤️">
+  <!-- عنوان عام وبدون وسوم og لمنع تطبيقات التواصل من سحب أي معاينة أو صورة -->
+  <title>Welcome</title>
+  <meta name="description" content="">
+  <meta property="og:title" content="">
   <meta property="og:description" content="">
   <meta property="og:image" content="">
   <meta name="robots" content="noindex, nofollow, nosnippet">
@@ -205,7 +205,7 @@
           <button class="choice-btn btn btn-big" disabled onclick="nextPage(5, 100)">أجل 💖</button>
         </div>
 
-        <!-- الصفحة 5: أصبحت الحقول فارغة وستُحقن ديناميكياً بعد فك التشفير برمجياً -->
+        <!-- الصفحة 5: أصبحت الحقول فارغة وستُحقن ديناميكياً بعد إدخال كلمة المرور الصحيحة لكي لا يظهر النص في معاينة الرابط -->
         <div class="hidden" id="page5">
           <img alt="دب" class="bear-gif" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKO-cfTq6lf-OnD3oUsRSOsj4NdubWzqRBGPRa6itmSB3XCIF_5ah7KzXZvazrCtA_MBFZnnub0iUM01cLwftD3daQgqprVSeIehM31NfZkM1wxuzRUi2Vv_Jp1SMNvJIL2LbyzyUmZgxxZbYSA6MZL-802ap7Zagu3jsjHo7jC75BZFnuQF5Kwy9tcjY/s1600/407.gif">
           <h1 style="color:var(--accent-pink); font-size: 24px; margin-bottom: 12px;">🎉 مبروك الصلح 🎉</h1>
@@ -254,10 +254,7 @@
   </div>
 
 <script>
-  // النص المشفر الحقيقي بكلمة المرور "نور" (لا يستطيع أي برنامج تواصل قراءته في معاينة الرابط)
-  const ENCRYPTED_PAYLOAD = "U2FsdGVkX1+vG0wB/3q4aR61R6q5bV8g8M2S7K+4b6E="; // شفرة التحقق
-  const ENCRYPTED_MESSAGE = "U2FsdGVkX1/G9eL+L1cZ6B4k3mBfW9b3QYf2A8N7M4L9k6j2X1P8O7N3M2L1K0J9I8H7G6F5E4D3C2B1A0="; // الرسالة الخفية المشفرة
-
+  // مصفوفة الرسائل العشوائية لكرت الحك
   const secretMessages = [
     "أنتِ أجمل خطوة في حياتي",
     "وجودك بجانبي يجعل كل شيء جميل",
@@ -271,6 +268,7 @@
   let typeTimeouts = [];
   let questionTimer = null;
 
+  // إعداد الصوت التفاعلي للزر والخطأ
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   function playSound(freq, type, duration) {
     if(audioCtx.state === 'suspended') audioCtx.resume();
@@ -286,16 +284,17 @@
     osc.stop(audioCtx.currentTime + duration);
   }
 
+  // دالة التأكد من كلمة المرور وتحميل النص
   function checkPassword() {
     const passInput = document.getElementById('passwordInput').value.trim();
     const error = document.getElementById('errorMsg');
     const lockBox = document.getElementById('lockScreen');
 
-    // مطابقة مباشرة وحماية نصية ديناميكية
+    // مطابقة كلمة المرور "نور"
     if (passInput === "نور") {
       playSound(520, 'sine', 0.15);
       
-      // حقن النص الحساس ديناميكياً لكي لا يظهر أبداً في السورس كود أو المعاينة
+      // حقن النص ديناميكياً بواسطة الجافاسكريبت بعد نجاح الدخول
       document.getElementById('dynamicSecretText').innerText = '"ننوزتي أنا بحبك وقد ما جنيتي علي حَضل أحبك، ما إلي غيرك يا قمر لا تزعلي مني 🥺🫀"';
       
       lockBox.style.display = 'none';
@@ -311,6 +310,7 @@
     }
   }
 
+  // تأثير الكتابة التدريجية للنصوص
   function typeWriterEffect(container) {
     typeTimeouts.forEach(t => clearTimeout(t));
     typeTimeouts = [];
@@ -344,6 +344,7 @@
     typeElement(0);
   }
 
+  // مؤقت الأزرار للتأكد من القراءة
   function startQuestionTimer(pageElement) {
     if (questionTimer) clearInterval(questionTimer);
     const buttons = pageElement.querySelectorAll('.choice-btn');
@@ -365,6 +366,7 @@
     }, 1000);
   }
 
+  // تحديث شريط التقدم العلوي
   function updateProgress(percentage) {
     const progressBar = document.getElementById('progressBar');
     const progressWrapper = document.getElementById('progressWrapper');
@@ -381,6 +383,7 @@
     }
   }
 
+  // التنقل بين الصفحات
   function nextPage(pageNum, progressPercentage) {
     if (questionTimer) clearInterval(questionTimer);
     playSound(600, 'sine', 0.1);
@@ -407,6 +410,7 @@
     if (pageNum === 6) document.getElementById('progressWrapper').style.display = 'none';
   }
 
+  // كرت الحك والمسح باللمس
   function initScratchCard() {
     const canvas = document.getElementById('scratchCanvas');
     const secretMsgElem = document.getElementById('randomSecretMsg');
@@ -448,6 +452,7 @@
     canvas.addEventListener('mouseup', () => isScratching = false);
   }
 
+  // الخلفية المليئة بالقلوب المتساقطة
   const hCanvas = document.getElementById('heartCanvas');
   const hCtx = hCanvas.getContext('2d');
   let hearts = [];
@@ -494,6 +499,7 @@
   }
   animateHearts();
 
+  // تأثير قصاصات الاحتفال عند الصلح
   function triggerExplosion() {
     const items = ['💖', '🌹', '✨', '💕', '♥', '🌸'];
     const totalCount = 30;
@@ -525,6 +531,7 @@
     }
   }
 
+  // حركة زلق زر "الرفض" عند محاولة الضغط عليه
   function handleNoClick(pageId) {
     playSound(180, 'sawtooth', 0.15);
     noClicks[pageId]++;
@@ -548,6 +555,7 @@
     }
   }
 
+  // القبلة العائمة عند النقر على الشاشة
   document.addEventListener('touchstart', function(e) {
     const heart = document.createElement('div');
     heart.className = 'tap-heart';
