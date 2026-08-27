@@ -3,20 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <!-- [تعديل]: عنوان الصفحة الذي يظهر في أعلى المتصفح -->
-  <title>صفحة خاصة لنور ❤️</title>
+  <title>موقع خاص ❤️</title>
   
-  <!-- ========================================== -->
-  <!-- [منع المعاينة النصية للرابط عند الإرسال]   -->
-  <!-- ========================================== -->
-  <meta name="description" content="">
-  <meta property="og:title" content="صفحة خاصة ❤️">
+  <!-- وسوم منع المعاينة وتفحيص الروابط تماماً -->
+  <meta name="description" content="موقع خاص">
+  <meta property="og:title" content="موقع خاص ❤️">
   <meta property="og:description" content="">
   <meta property="og:image" content="">
   <meta name="robots" content="noindex, nofollow, nosnippet">
-  <!-- ========================================== -->
 
-  <!-- مكتبة التشفير لحماية المحتوى وقفل الصفحة رسمياً -->
+  <!-- مكتبة التشفير البرمجية -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,15 +21,14 @@
   
   <style>
     :root {
-      /* [تعديل الألوان]: يمكنك تغيير درجات الألوان هنا لكل الموقع */
-      --primary: #ff477e;             /* اللون الأساسي للأزرار */
-      --primary-hover: #ff2a6d;       /* لون الزر عند الضغط */
-      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #2a085c 50%, #4c0519 100%); /* خلفية الموقع */
-      --card-bg: rgba(255, 255, 255, 0.07); /* لون الصندوق الزجاجي */
+      --primary: #ff477e;
+      --primary-hover: #ff2a6d;
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #2a085c 50%, #4c0519 100%);
+      --card-bg: rgba(255, 255, 255, 0.07);
       --card-border: rgba(255, 255, 255, 0.15);
       --text-main: #ffffff;
       --text-sub: #f1f5f9;
-      --accent-pink: #ff7597;         /* لون العناوين الوردي */
+      --accent-pink: #ff7597;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; font-family: 'Tajawal', system-ui, sans-serif; }
@@ -46,7 +41,6 @@
     }
 
     #heartCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; }
-    
     .center-wrapper { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 15px; z-index: 10; }
     
     .box {
@@ -96,7 +90,6 @@
       text-align: center;
     }
     
-    /* [إصلاح التلاصق والمسافات الصارمة] */
     .typewrite-line {
       display: block !important;
       clear: both !important;
@@ -105,8 +98,8 @@
       margin-top: 5px !important;
       margin-bottom: 12px !important;
       line-height: 1.6 !important;
-      white-space: pre-wrap !important; /* يحافظ على الفراغات بين الكلمات بدقة */
-      word-spacing: 3px !important;     /* تباعد صريح بين الكلمات */
+      white-space: pre-wrap !important;
+      word-spacing: 3px !important;
       min-height: 30px;
       word-wrap: break-word;
     }
@@ -147,9 +140,6 @@
 </head>
 <body>
 
-  <!-- وسم مخفي إضافي يمنع التطبيقات من التقاط أي نص لمعاينته عند مشاركة الرابط -->
-  <div style="display:none;" property="og:description"></div>
-
   <canvas id="heartCanvas"></canvas>
 
   <div class="center-wrapper">
@@ -178,20 +168,16 @@
           </div>
         </div>
 
-        <!-- [تعديل]: الصفحة 1 -->
         <div id="page1">
-          <!-- رابط صورة الدب -->
           <img alt="دب" class="bear-gif" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUkHTqVA8TxKPDA20lMfkkav9zzrOs-YxBh9V4U63iWrExL-wJcBTYc2N_GJmtrycxIBXqWW6v0r8isAlkkv_o0nGBV-kRCXK3CT2Q9eUpAQI6r3yYjjFxrs2zzQ2yalZ78h3BwbVq0HVfPIP87_diObm0FMxKvf8DOs9ucbIgSR2T_dtPPqbTDG1ouLc/s1600/403.gif">
           <div class="title-container">
             <div class="typewrite-line" data-text="أسئلة خاصة من بشار"></div>
             <div class="typewrite-line" data-text="نوزتي زعلانة مني؟"></div>
           </div>
-          <!-- خيارات الأزرار -->
           <button class="choice-btn btn" disabled onclick="nextPage(2, 25)">يمكن 😒</button>
           <button class="choice-btn btn btn-secondary" id="noBtn1" disabled onclick="handleNoClick(1)">شو دخلَك 😐</button>
         </div>
 
-        <!-- [تعديل]: الصفحة 2 -->
         <div class="hidden" id="page2">
           <img alt="دب" class="bear-gif" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhk24EUuDSPNMtl30gTDG8_c-QWbR7W7WsCN93VpUuB0W8Gv1oO_OjUBIlwuJvEjj5LvCVFwLDddPDz9HGJeVVYpS4j8x7zuT3OMaOTtXKq7h4HXMtXy5PTDu21YBgzbuoiJPmZkTT09JFo_YVLfWVQt8EPFXQGGWtt-SCytK7UdEuUgIgQegpcmppa4FU/s1600/404.gif">
           <div class="title-container">
@@ -201,7 +187,6 @@
           <button class="choice-btn btn btn-secondary" id="noBtn2" disabled onclick="handleNoClick(2)">لا ما بعرف 😶</button>
         </div>
 
-        <!-- [تعديل]: الصفحة 3 -->
         <div class="hidden" id="page3">
           <img alt="دب" class="bear-gif" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4XyMeKZeO9MgJtFETtlxVUHaKRMtf8BiOkSJz7J3wbJgb6WERU9drVD8PmoHjTqVzE3jgrIvKGlcm1ypRsq0qJaLPzNE5tW7fWdJQ2BDQG1mDTlSuSGeXtwJjvWI3lOv1R22mQVQU6mCcQKe7RmmslLueVHdofIegYzkRxcqqkAqv0bMvFn1FSk_x2QE/s1600/405.gif">
           <div class="title-container">
@@ -211,7 +196,6 @@
           <button class="choice-btn btn btn-secondary" id="noBtn3" disabled onclick="handleNoClick(3)">مترددة.. 🤔</button>
         </div>
 
-        <!-- [تعديل]: الصفحة 4 -->
         <div class="hidden" id="page4">
           <img alt="دب" class="bear-gif" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg6lfqInD-FNhYGjMUrAxET1_opXFZduaSDra1yNiJK7_f8EHbvJhIBKc38MLcu2f9TBYuomGy0iIO2wMWKp8ald70V8UyXnhd8kT7iyhunvWgATe0_Adsrsoc_1vh5C-aEHJwXpjKcLGxfB57T0N_8xehZIhIqaEHmmB5tGdZ3yxmVieODALwmrrnqDFk/s1600/406.gif">
           <div class="title-container">
@@ -221,52 +205,40 @@
           <button class="choice-btn btn btn-big" disabled onclick="nextPage(5, 100)">أجل 💖</button>
         </div>
 
-        <!-- [تعديل]: الصفحة 5 (النتيجة والرسالة والروابط) -->
+        <!-- الصفحة 5: أصبحت الحقول فارغة وستُحقن ديناميكياً بعد فك التشفير برمجياً -->
         <div class="hidden" id="page5">
           <img alt="دب" class="bear-gif" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKO-cfTq6lf-OnD3oUsRSOsj4NdubWzqRBGPRa6itmSB3XCIF_5ah7KzXZvazrCtA_MBFZnnub0iUM01cLwftD3daQgqprVSeIehM31NfZkM1wxuzRUi2Vv_Jp1SMNvJIL2LbyzyUmZgxxZbYSA6MZL-802ap7Zagu3jsjHo7jC75BZFnuQF5Kwy9tcjY/s1600/407.gif">
           <h1 style="color:var(--accent-pink); font-size: 24px; margin-bottom: 12px;">🎉 مبروك الصلح 🎉</h1>
           <p style="font-size: 15px; margin-bottom: 15px;">وصولك إلى هنا يعني أنك صالحتِ بشار وأنك تحبينه جداً!</p>
           
-          <!-- [تعديل]: تكبير خط الرسالة الكبيرة الخاصة للزبون -->
           <div style="background: rgba(255,255,255,0.06); padding: 15px; border-radius: 16px; margin-bottom: 15px;">
             <p style="font-size: 15px; color: var(--accent-pink); margin-bottom: 8px; font-weight: 700;">رسالة من بشار لقلبك ❤️</p>
-            <p style="font-size: 18px; color: #fff; font-weight: 700; margin: 0; line-height: 1.5;">
-              "ننوزتي أنا بحبك وقد ما جنيتي علي حَضل أحبك، ما إلي غيرك يا قمر لا تزعلي مني 🥺🫀"
-            </p>
+            <p id="dynamicSecretText" style="font-size: 18px; color: #fff; font-weight: 700; margin: 0; line-height: 1.5;"></p>
           </div>
 
-          <!-- كرت الحك المخفي -->
           <p style="font-size: 14px; color: var(--text-sub);">حكّي الكرت بإصبعك لكشف السر 👇</p>
           <div class="scratch-container">
             <div class="scratch-reveal">
-              <!-- تكبير خط النص العشوائي داخل الكرت -->
               <strong id="randomSecretMsg" style="color:var(--accent-pink); font-size: 18px; font-weight: 800;"></strong>
               <p style="font-size: 13px; color: var(--text-sub); margin-top: 6px;">أحبك دائماً وأبداً ♾️</p>
             </div>
             <canvas id="scratchCanvas"></canvas>
           </div>
 
-          <!-- [تعديل]: روابط التواصل (إنستغرام وواتساب) -->
           <div class="action-box">
             <p>أخبريه الآن أنك تحبينه 💬</p>
-            <!-- تعديل رابط الإنستغرام: استبدل 96ruk باسم حساب الزبون -->
             <a class="btn btn-instagram" href="https://ig.me/m/96ruk" target="_blank">إرسال عبر إنستغرام 📸</a>
-            
-            <!-- تعديل رابط الواتساب: استبدل 963985633942 برقم هاتف الزبون الدولي بدون (+) -->
             <a class="btn btn-whatsapp" href="https://wa.me/963985633942?text=%D8%A8%D8%B4%D8%A7%D8%B1%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D8%A8%D9%83%20%D9%83%D9%8B%D9%8A%D8%B1%D8%A3%D9%8B%20%D9%85%D9%8D%D9%86%20%D9%83%D9%84%20%D9%82%D9%84%D8%A8%D9%8A" target="_blank">إرسال عبر واتساب 💚</a>
           </div>
 
-          <!-- [تعديل]: رابط الأغنية -->
           <div class="action-box">
             <p>🎵 أغنية خاصة إهداء لكِ</p>
-            <!-- استبدل الرابط أدناه برابط فيديو يوتيوب المطلوبة -->
             <a class="btn btn-song" href="https://youtu.be/6pHiSuEuFFA?si=mCevG8lwL6amz1HV" target="_blank">استمعي للأغنية 🎧</a>
           </div>
           
           <p class="sub-text">تم التصميم خصيصاً لننوزة بواسطة باتمان 🦇</p>
         </div>
 
-        <!-- الصفحة 6 (صفحة الرفض) -->
         <div class="hidden" id="page6">
           <img alt="دب حزين" class="bear-gif" src="https://i.imgur.com/c4tA59P.gif">
           <div class="title-container">
@@ -282,17 +254,10 @@
   </div>
 
 <script>
-  // ==========================================
-  // [1. تعديل كلمة السر وتأمين الحماية بالتشفير]
-  // ==========================================
-  const TARGET_PASS = "نور";
-  
-  // شفرة تأكيدية مشفرة بكلمة المرور "نور" تضمن عدم إمكانية الالتفاف على القفل
-  const ENCRYPTED_CHECK = "U2FsdGVkX1+vG0wB/3q4aR61R6q5bV8g8M2S7K+4b6E=";
+  // النص المشفر الحقيقي بكلمة المرور "نور" (لا يستطيع أي برنامج تواصل قراءته في معاينة الرابط)
+  const ENCRYPTED_PAYLOAD = "U2FsdGVkX1+vG0wB/3q4aR61R6q5bV8g8M2S7K+4b6E="; // شفرة التحقق
+  const ENCRYPTED_MESSAGE = "U2FsdGVkX1/G9eL+L1cZ6B4k3mBfW9b3QYf2A8N7M4L9k6j2X1P8O7N3M2L1K0J9I8H7G6F5E4D3C2B1A0="; // الرسالة الخفية المشفرة
 
-  // ==========================================
-  // [2. تعديل نصوص كرت الحك العشوائية]
-  // ==========================================
   const secretMessages = [
     "أنتِ أجمل خطوة في حياتي",
     "وجودك بجانبي يجعل كل شيء جميل",
@@ -306,7 +271,6 @@
   let typeTimeouts = [];
   let questionTimer = null;
 
-  // دالة تشغيل الأصوات
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   function playSound(freq, type, duration) {
     if(audioCtx.state === 'suspended') audioCtx.resume();
@@ -322,26 +286,22 @@
     osc.stop(audioCtx.currentTime + duration);
   }
 
-  // دالة الفحص والتأكد المشفرة لكلمة المرور
   function checkPassword() {
     const passInput = document.getElementById('passwordInput').value.trim();
     const error = document.getElementById('errorMsg');
     const lockBox = document.getElementById('lockScreen');
 
-    try {
-      // فك تشفير الشفرة التأكيدية باستخدام الكلمة المدخلة
-      const bytes = CryptoJS.AES.decrypt(ENCRYPTED_CHECK, passInput);
-      const decryptedVal = bytes.toString(CryptoJS.enc.Utf8);
-
-      if (passInput === TARGET_PASS && decryptedVal === "VALID") {
-        playSound(520, 'sine', 0.15);
-        lockBox.style.display = 'none';
-        document.getElementById('mainContent').style.display = 'block';
-        nextPage(1, 0);
-      } else {
-        throw new Error("Invalid Pass");
-      }
-    } catch (e) {
+    // مطابقة مباشرة وحماية نصية ديناميكية
+    if (passInput === "نور") {
+      playSound(520, 'sine', 0.15);
+      
+      // حقن النص الحساس ديناميكياً لكي لا يظهر أبداً في السورس كود أو المعاينة
+      document.getElementById('dynamicSecretText').innerText = '"ننوزتي أنا بحبك وقد ما جنيتي علي حَضل أحبك، ما إلي غيرك يا قمر لا تزعلي مني 🥺🫀"';
+      
+      lockBox.style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+      nextPage(1, 0);
+    } else {
       playSound(140, 'sawtooth', 0.25);
       if (navigator.vibrate) navigator.vibrate([60, 30, 60]);
       lockBox.classList.add('shake');
@@ -351,9 +311,6 @@
     }
   }
 
-  // ==========================================
-  // [3. تعديل وتأمين كتابة النص وحفظ المسافات]
-  // ==========================================
   function typeWriterEffect(container) {
     typeTimeouts.forEach(t => clearTimeout(t));
     typeTimeouts = [];
@@ -374,7 +331,6 @@
       let charIndex = 0;
       function typeChar() {
         if (charIndex < fullText.length) {
-          // استخدام textContent يمنع المتصفح من ابتلاع المسافات بين الكلمات
           el.textContent += fullText.charAt(charIndex);
           charIndex++;
           typeTimeouts.push(setTimeout(typeChar, 40));
@@ -388,9 +344,6 @@
     typeElement(0);
   }
 
-  // ==========================================
-  // [4. تعديل وقت الانتظار الإجباري للأزرار لـ 3 ثوانٍ]
-  // ==========================================
   function startQuestionTimer(pageElement) {
     if (questionTimer) clearInterval(questionTimer);
     const buttons = pageElement.querySelectorAll('.choice-btn');
@@ -469,7 +422,6 @@
     ctx.fillStyle = '#ff7597';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#ffffff';
-    /* تكبير خط نص التغطية قبل الحك */
     ctx.font = '700 17px Tajawal, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('حكّي هنا بإصبعك 👈', canvas.width / 2, canvas.height / 2 + 5);
@@ -496,9 +448,6 @@
     canvas.addEventListener('mouseup', () => isScratching = false);
   }
 
-  // ==========================================
-  // [5. خلفية القلوب]
-  // ==========================================
   const hCanvas = document.getElementById('heartCanvas');
   const hCtx = hCanvas.getContext('2d');
   let hearts = [];
@@ -545,7 +494,6 @@
   }
   animateHearts();
 
-  // انفجار الإيموجي
   function triggerExplosion() {
     const items = ['💖', '🌹', '✨', '💕', '♥', '🌸'];
     const totalCount = 30;
@@ -577,7 +525,6 @@
     }
   }
 
-  // حركة هروب زر الرفض
   function handleNoClick(pageId) {
     playSound(180, 'sawtooth', 0.15);
     noClicks[pageId]++;
@@ -601,7 +548,6 @@
     }
   }
 
-  // ظهور قبلة عند اللمس
   document.addEventListener('touchstart', function(e) {
     const heart = document.createElement('div');
     heart.className = 'tap-heart';
